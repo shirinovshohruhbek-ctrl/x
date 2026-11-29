@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rasmlar — Instagram</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background-color: #fafafa;
+            color: #262626;
+        }
+        .topbar-wrap {
+            background: #ffffff;
+            border-bottom: 1px solid #dbdbdb;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .topbar {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .brand {
+            font-size: 20px;
+            font-weight: 800;
+            text-decoration: none;
+            color: #111827;
+        }
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .btn-link {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid #dbdbdb;
+            color: #262626;
+            background: #ffffff;
+        }
+        .btn-add {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 8px;
+            color: #ffffff;
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+        }
+        .feed {
+            max-width: 500px;
+            margin: 28px auto;
+            padding: 0 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+        .post-card {
+            background: #ffffff;
+            border: 1px solid #dbdbdb;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-bottom: 1px solid #efefef;
+        }
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #dc2743, #bc1888);
+            color: #ffffff;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        .username {
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .photo-box img {
+            width: 100%;
+            max-height: 540px;
+            object-fit: cover;
+            display: block;
+            background: #f3f4f6;
+        }
+        .empty-media {
+            padding: 40px 20px;
+            text-align: center;
+            color: #737373;
+            background: #f3f4f6;
+        }
+        .post-caption {
+            padding: 12px 14px;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+        .post-caption strong {
+            margin-right: 6px;
+        }
+        .empty-feed {
+            background: #ffffff;
+            border: 1px solid #dbdbdb;
+            border-radius: 12px;
+            padding: 36px 20px;
+            text-align: center;
+            color: #737373;
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar-wrap">
+        <div class="topbar">
+            <a class="brand" href="{% url 'home' %}">Instagram</a>
+            <div class="nav-actions">
+                <a class="btn-link" href="{% url 'home' %}">Bosh sahifa</a>
+                <a class="btn-add" href="{% url 'create_photo' %}">+ Rasm qo‘shish</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="feed">
+        {% for i in photos %}
+            <article class="post-card">
+                <div class="post-header">
+                    <div class="avatar">IG</div>
+                    <span class="username">instagram_user</span>
+                </div>
+
+                {% if i.photo %}
+                    <div class="photo-box">
+                        <img src="{{ i.photo.url }}" alt="{{ i.matn }}">
+                    </div>
+                {% else %}
+                    <div class="empty-media">Rasm mavjud emas</div>
+                {% endif %}
+
+                <div class="post-caption">
+                    <strong>instagram_user</strong>
+                    <span>{{ i.matn }}</span>
+                </div>
+            </article>
+        {% empty %}
+            <div class="empty-feed">
+                Hali rasmlar yo‘q. Yuqoridagi <strong>+ Rasm qo‘shish</strong> tugmasi orqali birinchi rasmni joylang.
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
