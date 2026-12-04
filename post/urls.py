@@ -1,3 +1,4 @@
+from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
 from .views import (
     HomeView,
@@ -10,6 +11,8 @@ from .views import (
 )
 
 urlpatterns = [
+    path('login/', LoginView.as_view(template_name='login.html', redirect_authenticated_user=True), name='login'),
+    path('logout/', LogoutView.as_view(), name='logout'),
     path('', HomeView.as_view(), name='home'),
     path('video/', VideoListView.as_view(), name='videos'),
     path('video/create/', VideoCreateView.as_view(), name='create_video'),

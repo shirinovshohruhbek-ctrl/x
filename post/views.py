@@ -1,5 +1,7 @@
 from django.shortcuts import redirect, render
 from django.views import View
+from django.contrib.auth.mixins import LoginRequiredMixin
+
 
 from .forms import AudiosForm, PhotosForm, VideoForm
 from .models import Audios, Photos, Video
@@ -23,7 +25,7 @@ class VideoListView(View):
         )
 
 
-class VideoCreateView(View):
+class VideoCreateView(LoginRequiredMixin,View):
     def get(self, request):
         form = VideoForm()
         return render(
@@ -61,7 +63,7 @@ class PhotoListView(View):
         )
 
 
-class PhotosCreateView(View):
+class PhotosCreateView(LoginRequiredMixin,View):
     def get(self, request):
         form = PhotosForm()
         return render(
@@ -99,7 +101,7 @@ class AudioListView(View):
         )
 
 
-class AudioCreateView(View):
+class AudioCreateView(LoginRequiredMixin,View):
     def get(self, request):
         form = AudiosForm()
         return render(

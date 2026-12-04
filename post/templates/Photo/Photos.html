@@ -1,134 +1,199 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rasmlar — Instagram</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
-        body {
-            background-color: #fafafa;
-            color: #262626;
-        }
-        .topbar-wrap {
-            background: #ffffff;
-            border-bottom: 1px solid #dbdbdb;
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
-        .topbar {
-            padding: 12px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        .brand {
-            font-size: 20px;
-            font-weight: 800;
-            text-decoration: none;
-            color: #111827;
-        }
-        .nav-actions {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-        .btn-link {
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            padding: 8px 14px;
-            border-radius: 8px;
-            border: 1px solid #dbdbdb;
-            color: #262626;
-            background: #ffffff;
-        }
-        .btn-add {
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 700;
-            padding: 8px 16px;
-            border-radius: 8px;
-            color: #ffffff;
-            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
-        }
-        .feed {
-            max-width: 500px;
-            margin: 28px auto;
-            padding: 0 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 22px;
-        }
-        .post-card {
-            background: #ffffff;
-            border: 1px solid #dbdbdb;
-            border-radius: 12px;
-            overflow: hidden;
-        }
-        .post-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 14px;
-            border-bottom: 1px solid #efefef;
-        }
-        .avatar {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: linear-gradient(45deg, #dc2743, #bc1888);
-            color: #ffffff;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-        }
-        .username {
-            font-weight: 700;
-            font-size: 14px;
-        }
-        .photo-box img {
-            width: 100%;
-            max-height: 540px;
-            object-fit: cover;
-            display: block;
-            background: #f3f4f6;
-        }
-        .empty-media {
-            padding: 40px 20px;
-            text-align: center;
-            color: #737373;
-            background: #f3f4f6;
-        }
-        .post-caption {
-            padding: 12px 14px;
-            font-size: 14px;
-            line-height: 1.45;
-        }
-        .post-caption strong {
-            margin-right: 6px;
-        }
-        .empty-feed {
-            background: #ffffff;
-            border: 1px solid #dbdbdb;
-            border-radius: 12px;
-            padding: 36px 20px;
-            text-align: center;
-            color: #737373;
-        }
-    </style>
-</head>
-<body>
+{% extends 'base.html' %}
+
+{% block title %}Rasmlar — Instagram{% endblock %}
+
+{% block content %}
+<style>
+    .photos-page {
+        background-color: #fafafa;
+        color: #262626;
+        min-height: 85vh;
+        padding-bottom: 40px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .photos-page *,
+    .photos-page *::before,
+    .photos-page *::after {
+        box-sizing: border-box;
+    }
+    .topbar-wrap {
+        background: #ffffff;
+        border-bottom: 1px solid #dbdbdb;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+    .topbar {
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    .brand {
+        font-size: 20px;
+        font-weight: 800;
+        text-decoration: none;
+        color: #111827;
+    }
+    .nav-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+    .btn-link {
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid #dbdbdb;
+        color: #262626;
+        background: #ffffff;
+    }
+    .btn-add {
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 8px 16px;
+        border-radius: 8px;
+        color: #ffffff;
+        background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+    }
+    .btn-add:hover {
+        color: #ffffff;
+        opacity: 0.95;
+    }
+    .feed {
+        max-width: 500px;
+        margin: 28px auto;
+        padding: 0 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+    .post-card {
+        background: #ffffff;
+        border: 1px solid #dbdbdb;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    .post-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-bottom: 1px solid #efefef;
+    }
+    .avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #dc2743, #bc1888);
+        color: #ffffff;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+    }
+    .username {
+        font-weight: 700;
+        font-size: 14px;
+    }
+    .photo-box img {
+        width: 100%;
+        max-height: 540px;
+        object-fit: cover;
+        display: block;
+        background: #f3f4f6;
+        cursor: pointer;
+    }
+    .empty-media {
+        padding: 40px 20px;
+        text-align: center;
+        color: #737373;
+        background: #f3f4f6;
+    }
+    .post-caption {
+        padding: 12px 14px;
+        font-size: 14px;
+        line-height: 1.45;
+    }
+    .post-caption strong {
+        margin-right: 6px;
+    }
+    .media-link {
+        color: #0066cc;
+        text-decoration: underline;
+        font-weight: 600;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 0;
+        font-size: 14px;
+    }
+    .media-link:hover {
+        color: #004499;
+    }
+
+    /* Katta rasm modal */
+    .big-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.88);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+    .big-modal.open {
+        display: flex;
+    }
+    .big-modal-box {
+        width: 92vw;
+        max-width: 1100px;
+        max-height: 90vh;
+        text-align: center;
+    }
+    .big-modal-box img {
+        width: 100%;
+        max-width: 100%;
+        max-height: 82vh;
+        object-fit: contain;
+        border-radius: 14px;
+        box-shadow: 0 16px 45px rgba(0, 0, 0, 0.55);
+    }
+    .big-modal-caption {
+        color: #ffffff;
+        margin-top: 12px;
+        font-size: 15px;
+    }
+    .big-modal-close {
+        position: fixed;
+        top: 16px;
+        right: 26px;
+        font-size: 36px;
+        font-weight: 700;
+        color: #ffffff;
+        background: none;
+        border: none;
+        cursor: pointer;
+        line-height: 1;
+    }
+    .empty-feed {
+        background: #ffffff;
+        border: 1px solid #dbdbdb;
+        border-radius: 12px;
+        padding: 36px 20px;
+        text-align: center;
+        color: #737373;
+    }
+</style>
+
+<div class="photos-page">
     <div class="topbar-wrap">
         <div class="topbar">
             <a class="brand" href="{% url 'home' %}">Instagram</a>
@@ -149,7 +214,7 @@
 
                 {% if i.photo %}
                     <div class="photo-box">
-                        <img src="{{ i.photo.url }}" alt="{{ i.matn }}">
+                        <img src="{{ i.photo.url }}" alt="{{ i.matn }}" onclick="openBigPhoto('{{ i.photo.url|escapejs }}', '{{ i.matn|escapejs }}')">
                     </div>
                 {% else %}
                     <div class="empty-media">Rasm mavjud emas</div>
@@ -157,7 +222,15 @@
 
                 <div class="post-caption">
                     <strong>instagram_user</strong>
-                    <span>{{ i.matn }}</span>
+                    {% if i.photo %}
+                        <button type="button" class="media-link" onclick="openBigPhoto('{{ i.photo.url|escapejs }}', '{{ i.matn|escapejs }}')">
+                            {{ i.matn }}
+                        </button>
+                    {% else %}
+                        <button type="button" class="media-link" onclick="openBigPhoto('/media/{{ i.matn|escapejs }}', '{{ i.matn|escapejs }}')">
+                            {{ i.matn }}
+                        </button>
+                    {% endif %}
                 </div>
             </article>
         {% empty %}
@@ -166,5 +239,30 @@
             </div>
         {% endfor %}
     </div>
-</body>
-</html>
+</div>
+
+<div id="bigPhotoModal" class="big-modal" onclick="closeBigPhoto()">
+    <button type="button" class="big-modal-close" onclick="closeBigPhoto()">&times;</button>
+    <div class="big-modal-box" onclick="event.stopPropagation()">
+        <img id="bigPhotoImg" src="" alt="Rasm">
+        <div id="bigPhotoText" class="big-modal-caption"></div>
+    </div>
+</div>
+
+<script>
+    function openBigPhoto(src, caption) {
+        document.getElementById('bigPhotoImg').src = src;
+        document.getElementById('bigPhotoText').textContent = caption;
+        document.getElementById('bigPhotoModal').classList.add('open');
+    }
+
+    function closeBigPhoto() {
+        document.getElementById('bigPhotoModal').classList.remove('open');
+        document.getElementById('bigPhotoImg').src = '';
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeBigPhoto();
+    });
+</script>
+{% endblock %}

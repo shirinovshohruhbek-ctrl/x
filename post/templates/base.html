@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Instagram{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #fafafa;
+            color: #262626;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Yuqori Instagram panel */
+        .ig-navbar {
+            background: #ffffff;
+            border-bottom: 1px solid #dbdbdb;
+            padding: 10px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .ig-navbar-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .ig-brand {
+            font-size: 21px;
+            font-weight: 800;
+            text-decoration: none;
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .ig-auth-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .ig-user-badge {
+            font-size: 13px;
+            font-weight: 600;
+            color: #262626;
+            background: #f3f4f6;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid #e5e7eb;
+        }
+        .ig-login-btn {
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+            padding: 7px 16px;
+            border-radius: 8px;
+            border: none;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+        .ig-login-btn:hover {
+            color: #ffffff;
+            opacity: 0.94;
+            transform: translateY(-1px);
+        }
+        .ig-logout-btn {
+            font-size: 13px;
+            font-weight: 600;
+            color: #dc2626;
+            background: #fff5f5;
+            border: 1px solid #fecaca;
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .ig-logout-btn:hover {
+            background: #fee2e2;
+        }
+
+        /* Chapdan o'nggacha to'liq kenglikdagi asosiy maydon */
+        .ig-main {
+            flex: 1;
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Pastki "Uy" tugmasi */
+        .ig-footer {
+            background: #ffffff;
+            border-top: 1px solid #efefef;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .ig-home-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 24px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888, #285AEB);
+            border: none;
+            box-shadow: 0 8px 20px rgba(220, 39, 67, 0.25);
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+        }
+        .ig-home-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(220, 39, 67, 0.35);
+            opacity: 0.96;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="ig-navbar">
+        <div class="ig-navbar-inner">
+            <a href="{% url 'home' %}" class="ig-brand">Instagram</a>
+
+            <div class="ig-auth-box">
+                {% if user.is_authenticated %}
+                    <span class="ig-user-badge">@{{ user.username }}</span>
+                    <form action="{% url 'logout' %}" method="post" class="m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="ig-logout-btn">Chiqish</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="ig-login-btn">Tizimga kirish</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="ig-main">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+
+</body>
+</html>
