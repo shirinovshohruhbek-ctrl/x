@@ -1,7 +1,6 @@
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views import View
 from django.contrib.auth.mixins import LoginRequiredMixin
-
 
 from .forms import AudiosForm, PhotosForm, VideoForm
 from .models import Audios, Photos, Video
@@ -12,28 +11,34 @@ class HomeView(View):
         return render(request, template_name='home.html')
 
 
-# videolarga
+# --- VIDEO ---
 class VideoListView(View):
     def get(self, request):
         videos = Video.objects.all()
         return render(
             request,
             template_name='video/videos.html',
-            context={
-                'videos': videos,
-            },
+            context={'videos': videos},
         )
 
 
-class VideoCreateView(LoginRequiredMixin,View):
+class VideoDetailView(View):
+    def get(self, request, pk):
+        video = get_object_or_404(Video, pk=pk)
+        return render(
+            request,
+            template_name='video/detail_video.html',
+            context={'video': video},
+        )
+
+
+class VideoCreateView(LoginRequiredMixin, View):
     def get(self, request):
         form = VideoForm()
         return render(
             request,
             template_name='video/create_video.html',
-            context={
-                'form': form,
-            },
+            context={'form': form},
         )
 
     def post(self, request):
@@ -44,34 +49,53 @@ class VideoCreateView(LoginRequiredMixin,View):
         return render(
             request,
             template_name='video/create_video.html',
-            context={
-                'form': form,
-            },
+            context={'form': form},
         )
 
 
-# rasmlarga
+class VideoDeleteView(LoginRequiredMixin, View):
+    def get(self, request, pk):
+        video = get_object_or_404(Video, pk=pk)
+        return render(
+            request,
+            template_name='video/delete_video.html',
+            context={'video': video},
+        )
+
+    def post(self, request, pk):
+        video = get_object_or_404(Video, pk=pk)
+        video.delete()
+        return redirect('videos')
+
+
+# --- PHOTO ---
 class PhotoListView(View):
     def get(self, request):
         photos = Photos.objects.all()
         return render(
             request,
             template_name='Photo/Photos.html',
-            context={
-                'photos': photos,
-            },
+            context={'photos': photos},
         )
 
 
-class PhotosCreateView(LoginRequiredMixin,View):
+class PhotoDetailView(View):
+    def get(self, request, pk):
+        photo = get_object_or_404(Photos, pk=pk)
+        return render(
+            request,
+            template_name='Photo/detail_photo.html',
+            context={'photo': photo},
+        )
+
+
+class PhotosCreateView(LoginRequiredMixin, View):
     def get(self, request):
         form = PhotosForm()
         return render(
             request,
             template_name='Photo/create_photos.html',
-            context={
-                'form': form,
-            },
+            context={'form': form},
         )
 
     def post(self, request):
@@ -82,34 +106,53 @@ class PhotosCreateView(LoginRequiredMixin,View):
         return render(
             request,
             template_name='Photo/create_photos.html',
-            context={
-                'form': form,
-            },
+            context={'form': form},
         )
 
 
-# audiolarga
+class PhotoDeleteView(LoginRequiredMixin, View):
+    def get(self, request, pk):
+        photo = get_object_or_404(Photos, pk=pk)
+        return render(
+            request,
+            template_name='Photo/delete_photo.html',
+            context={'photo': photo},
+        )
+
+    def post(self, request, pk):
+        photo = get_object_or_404(Photos, pk=pk)
+        photo.delete()
+        return redirect('photos')
+
+
+# --- AUDIO ---
 class AudioListView(View):
     def get(self, request):
         audios = Audios.objects.all()
         return render(
             request,
             template_name='audio/audio.html',
-            context={
-                'audios': audios,
-            },
+            context={'audios': audios},
         )
 
 
-class AudioCreateView(LoginRequiredMixin,View):
+class AudioDetailView(View):
+    def get(self, request, pk):
+        audio = get_object_or_404(Audios, pk=pk)
+        return render(
+            request,
+            template_name='audio/detail_audio.html',
+            context={'audio': audio},
+        )
+
+
+class AudioCreateView(LoginRequiredMixin, View):
     def get(self, request):
         form = AudiosForm()
         return render(
             request,
             template_name='audio/create_audio.html',
-            context={
-                'form': form,
-            },
+            context={'form': form},
         )
 
     def post(self, request):
@@ -120,7 +163,20 @@ class AudioCreateView(LoginRequiredMixin,View):
         return render(
             request,
             template_name='audio/create_audio.html',
-            context={
-                'form': form,
-            },
+            context={'form': form},
         )
+
+
+class AudioDeleteView(LoginRequiredMixin, View):
+    def get(self, request, pk):
+        audio = get_object_or_404(Audios, pk=pk)
+        return render(
+            request,
+            template_name='audio/delete_audio.html',
+            context={'audio': audio},
+        )
+
+    def post(self, request, pk):
+        audio = get_object_or_404(Audios, pk=pk)
+        audio.delete()
+        return redirect('audios')

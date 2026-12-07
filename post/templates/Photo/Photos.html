@@ -82,6 +82,7 @@
     .post-header {
         display: flex;
         align-items: center;
+        justify-content: space-between;
         gap: 10px;
         padding: 12px 14px;
         border-bottom: 1px solid #efefef;
@@ -207,9 +208,12 @@
     <div class="feed">
         {% for i in photos %}
             <article class="post-card">
-                <div class="post-header">
-                    <div class="avatar">IG</div>
-                    <span class="username">instagram_user</span>
+                <div class="post-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div class="avatar">IG</div>
+                        <span class="username">instagram_user</span>
+                    </div>
+                    <a href="{% url 'detail_photo' i.pk %}" style="color: #0066cc; font-weight: 600; text-decoration: none;">Ma'lumotlar</a>
                 </div>
 
                 {% if i.photo %}

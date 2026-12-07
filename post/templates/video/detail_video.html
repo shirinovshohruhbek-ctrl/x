@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 560px; margin: 30px auto; text-align: center; background: #fff; padding: 20px; border-radius: 10px; border: 1px solid #ddd;">
+    {% if video.video %}
+        <video controls style="width: 100%; max-height: 420px; border-radius: 8px; background: #000; margin-bottom: 15px;">
+            <source src="{{ video.video.url }}">
+        </video>
+    {% else %}
+        <p>Video mavjud emas</p>
+    {% endif %}
+
+    <p style="font-size: 16px; margin-bottom: 18px;">
+        <strong>instagram_user</strong> {{ video.matn }}
+    </p>
+
+    <div style="display: flex; justify-content: center; gap: 12px;">
+        <a href="{% url 'videos' %}" style="padding: 8px 16px; background: #eee; color: #222; text-decoration: none; border-radius: 6px;">Orqaga</a>
+        <a href="{% url 'delete_video' video.pk %}" style="padding: 8px 16px; background: red; color: #fff; text-decoration: none; border-radius: 6px;">Delete</a>
+    </div>
+</div>
+{% endblock %}
