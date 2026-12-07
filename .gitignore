@@ -1,1 +1,28 @@
 ﻿.env
+__pycache__/
+*.py[cod]
+
+# Ma'lumotlar bazasi
+*.db
+*.sqlite3
+
+# Celery
+celerybeat-schedule*
+*.pid
+
+# Virtual muhitchasi
+.venv/
+venv/
+env/
+
+# Media va loglar
+media/
+*.log
+
+
+# IDE va OS fayllari
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
