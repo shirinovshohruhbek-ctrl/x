@@ -1,7 +1,6 @@
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views import View
 from django.contrib.auth.mixins import LoginRequiredMixin
-
 from .forms import AudiosForm, PhotosForm, VideoForm
 from .models import Audios, Photos, Video
 
@@ -67,6 +66,26 @@ class VideoDeleteView(LoginRequiredMixin, View):
         video.delete()
         return redirect('videos')
 
+class UpdateVideoView(LoginRequiredMixin, View):
+    def get(self, request, pk):
+        video = get_object_or_404(Video, pk=pk)
+        form = VideoForm(instance=video)
+        return render(
+            request,
+            'video/update_video.html',
+            {
+                'form': form,
+                'video': video,
+            }
+        )
+    def post(self, request, pk):
+        video = get_object_or_404(Video, pk=pk)
+        form = VideoForm(request.POST, instance=video)
+        if form.is_valid():
+            form.save()
+            return redirect('videos')
+
+
 
 # --- PHOTO ---
 class PhotoListView(View):
@@ -124,6 +143,26 @@ class PhotoDeleteView(LoginRequiredMixin, View):
         photo.delete()
         return redirect('photos')
 
+class UpdatePhotoView(LoginRequiredMixin, View):
+    def get(self, request, pk):
+        photo = get_object_or_404(Photos, pk=pk)
+        form = PhotosForm(instance=photo)
+        return render(
+            request,
+            'photo/update_photo.html',
+            {
+                'form': form,
+                'photo': photo,
+            }
+        )
+    def post(self, request, pk):
+        photo = get_object_or_404(Photos, pk=pk)
+        form = PhotosForm(request.POST, instance=photo)
+        if form.is_valid():
+            form.save()
+            return redirect('photos')
+
+
 
 # --- AUDIO ---
 class AudioListView(View):
@@ -180,3 +219,22 @@ class AudioDeleteView(LoginRequiredMixin, View):
         audio = get_object_or_404(Audios, pk=pk)
         audio.delete()
         return redirect('audios')
+
+class UpdateAudioView(LoginRequiredMixin, View):
+    def get(self, request, pk):
+        audio = get_object_or_404(Audios, pk=pk)
+        form = AudiosForm(instance=audio)
+        return render(
+            request,
+            'audio/update_audio.html',
+            {
+                'form': form,
+                'audio': audio,
+            }
+        )
+    def post(self, request, pk):
+        audio = get_object_or_404(Audios, pk=pk)
+        form = AudiosForm(request.POST, instance=audio)
+        if form.is_valid():
+            form.save()
+            return redirect('audios')

@@ -16,7 +16,9 @@
 
     <div style="display: flex; justify-content: center; gap: 12px;">
         <a href="{% url 'videos' %}" style="padding: 8px 16px; background: #eee; color: #222; text-decoration: none; border-radius: 6px;">Orqaga</a>
+        <a href="{% url 'update_video' video.pk %}" style="padding: 8px 16px; background: #28a745; color: #fff; text-decoration: none; border-radius: 6px; font-weight: 600;">update</a>
         <a href="{% url 'delete_video' video.pk %}" style="padding: 8px 16px; background: red; color: #fff; text-decoration: none; border-radius: 6px;">Delete</a>
+
     </div>
 </div>
 {% endblock %}
