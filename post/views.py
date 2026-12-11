@@ -66,34 +66,46 @@ class VideoDeleteView(LoginRequiredMixin, View):
         video.delete()
         return redirect('videos')
 
+
 class UpdateVideoView(LoginRequiredMixin, View):
     def get(self, request, pk):
         video = get_object_or_404(Video, pk=pk)
         form = VideoForm(instance=video)
-        return render(
-            request,
-            'video/update_video.html',
-            {
-                'form': form,
-                'video': video,
-            }
-        )
+
+        return render(request, 'video/update_video.html', {
+            'form': form,
+            'video': video,
+        })
+
     def post(self, request, pk):
         video = get_object_or_404(Video, pk=pk)
-        form = VideoForm(request.POST, instance=video)
+
+        print("FILES:", request.FILES)
+        print("POST:", request.POST)
+
+        form = VideoForm(
+            request.POST,
+            request.FILES,
+            instance=video
+        )
+
         if form.is_valid():
             form.save()
             return redirect('videos')
 
+        print(form.errors)
 
-
+        return render(request, 'video/update_video.html', {
+            'form': form,
+            'video': video,
+        })
 # --- PHOTO ---
 class PhotoListView(View):
     def get(self, request):
         photos = Photos.objects.all()
         return render(
             request,
-            template_name='photo/Photos.html',
+            template_name='photo/photos.html',
             context={'photos': photos},
         )
 
@@ -143,27 +155,39 @@ class PhotoDeleteView(LoginRequiredMixin, View):
         photo.delete()
         return redirect('photos')
 
+
 class UpdatePhotoView(LoginRequiredMixin, View):
     def get(self, request, pk):
         photo = get_object_or_404(Photos, pk=pk)
         form = PhotosForm(instance=photo)
-        return render(
-            request,
-            'photo/update_photo.html',
-            {
-                'form': form,
-                'photo': photo,
-            }
-        )
+
+        return render(request, 'photo/update_photo.html', {
+            'form': form,
+            'photo': photo,
+        })
+
     def post(self, request, pk):
         photo = get_object_or_404(Photos, pk=pk)
-        form = PhotosForm(request.POST, instance=photo)
+
+        print("FILES:", request.FILES)
+        print("POST:", request.POST)
+
+        form = PhotosForm(
+            request.POST,
+            request.FILES,
+            instance=photo
+        )
+
         if form.is_valid():
             form.save()
             return redirect('photos')
 
+        print(form.errors)
 
-
+        return render(request, 'photo/update_photo.html', {
+            'form': form,
+            'photo': photo,
+        })
 # --- AUDIO ---
 class AudioListView(View):
     def get(self, request):
@@ -220,21 +244,36 @@ class AudioDeleteView(LoginRequiredMixin, View):
         audio.delete()
         return redirect('audios')
 
+
 class UpdateAudioView(LoginRequiredMixin, View):
     def get(self, request, pk):
         audio = get_object_or_404(Audios, pk=pk)
         form = AudiosForm(instance=audio)
-        return render(
-            request,
-            'audio/update_audio.html',
-            {
-                'form': form,
-                'audio': audio,
-            }
-        )
+
+        return render(request, 'audio/update_audio.html', {
+            'form': form,
+            'audio': audio,
+        })
+
     def post(self, request, pk):
         audio = get_object_or_404(Audios, pk=pk)
-        form = AudiosForm(request.POST, instance=audio)
+
+        print("FILES:", request.FILES)
+        print("POST:", request.POST)
+
+        form = AudiosForm(
+            request.POST,
+            request.FILES,
+            instance=audio
+        )
+
         if form.is_valid():
             form.save()
             return redirect('audios')
+
+        print(form.errors)
+
+        return render(request, 'audio/update_audio.html', {
+            'form': form,
+            'audio': audio,
+        })
