@@ -93,7 +93,7 @@ class PhotoListView(View):
         photos = Photos.objects.all()
         return render(
             request,
-            template_name='Photo/Photos.html',
+            template_name='photo/Photos.html',
             context={'photos': photos},
         )
 
@@ -103,7 +103,7 @@ class PhotoDetailView(View):
         photo = get_object_or_404(Photos, pk=pk)
         return render(
             request,
-            template_name='Photo/detail_photo.html',
+            template_name='photo/detail_photo.html',
             context={'photo': photo},
         )
 
@@ -113,7 +113,7 @@ class PhotosCreateView(LoginRequiredMixin, View):
         form = PhotosForm()
         return render(
             request,
-            template_name='Photo/create_photos.html',
+            template_name='photo/create_photos.html',
             context={'form': form},
         )
 
@@ -124,7 +124,7 @@ class PhotosCreateView(LoginRequiredMixin, View):
             return redirect('photos')
         return render(
             request,
-            template_name='Photo/create_photos.html',
+            template_name='photo/create_photos.html',
             context={'form': form},
         )
 
@@ -134,7 +134,7 @@ class PhotoDeleteView(LoginRequiredMixin, View):
         photo = get_object_or_404(Photos, pk=pk)
         return render(
             request,
-            template_name='Photo/delete_photo.html',
+            template_name='photo/delete_photo.html',
             context={'photo': photo},
         )
 
